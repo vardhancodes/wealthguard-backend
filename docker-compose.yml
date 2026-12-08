@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wealthguard-postgres
+    environment:
+      POSTGRES_DB: wealthguard
+      POSTGRES_USER: wg_user
+      POSTGRES_PASSWORD: wg_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - wealthguard_pgdata:/var/lib/postgresql/data
+
+volumes:
+  wealthguard_pgdata:

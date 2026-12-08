@@ -1,0 +1,21 @@
+
+spring:
+  application:
+    name: wealthguard-core
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/wealthguard
+    username: wg_user
+    password: wg_password
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
